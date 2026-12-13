@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="coral">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Digital Ulang Tahun Anak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SAMPUL PEMBUKA (COVER OVERLAY DENGAN ANIMASI) -->
+    <div id="cover" class="cover">
+        <div class="floating-shapes">
+            <span>🎈</span><span>⭐</span><span>🎂</span><span>🎁</span><span>🎉</span>
+        </div>
+        <div class="cover-content animate-pop">
+            <span class="badge">You're Invited! 🎈</span>
+            <p class="subtitle">Ulang Tahun ke-<span data-bind="age">3</span></p>
+            <h1 data-bind="childName">Arka Pratama</h1>
+            <div class="cover-photo">
+                <img id="cover-img" src="https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?auto=format&fit=crop&w=400&q=80" alt="Foto Anak">
+            </div>
+            <div class="guest-box">
+                <p>Kepada Yth. Bapak/Ibu/Teman:</p>
+                <h3 id="guest-name">Tamu Undangan</h3>
+            </div>
+            <div class="cover-actions">
+                <button id="open-invitation" class="btn-primary">Buka Undangan ✉️</button>
+                <button id="open-settings-cover" class="btn-outline" title="Buka Panel Pengaturan Undangan">⚙️ Atur Undangan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOMBOL MENGAMBANG (MUSIK & PANEL PENGATURAN PEMILIK) -->
+    <div class="floating-controls hidden" id="floating-controls">
+        <button id="open-settings-btn" class="float-btn settings-float" title="Pengaturan Undangan">⚙️</button>
+        <button id="music-btn" class="float-btn music-float" title="Putar/Jeda Musik">🎵</button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source id="music-source" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- KONTEN UTAMA UNDANGAN -->
+    <main id="main-content" class="hidden">
+
+        <!-- HERO SECTION -->
+        <section class="hero reveal">
+            <div class="confetti">🎉 🎂 🎈 ⭐ 🎁</div>
+            <p class="tag">Pesta Ulang Tahun & Syukuran</p>
+            <h1><span data-bind="childShortName">Arka</span> Berulang Tahun ke-<span data-bind="age">3</span>!</h1>
+            <p class="desc" data-bind="welcomeText">
+                Dengan penuh kebahagiaan, kami mengundang kehadiran teman-teman dan keluarga tercinta untuk merayakan hari spesial putra/putri kami.
+            </p>
+
+            <!-- HITUNG MUNDUR OTOMATIS -->
+            <div class="countdown" id="countdown">
+                <div class="time-box"><span id="days">00</span><small>Hari</small></div>
+                <div class="time-box"><span id="hours">00</span><small>Jam</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>Menit</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>Detik</small></div>
+            </div>
+        </section>
+
+        <!-- PROFIL ANAK & ORANG TUA -->
+        <section class="section profile-section reveal">
+            <h2>Bintang Utama Kita 🌟</h2>
+            <div class="profile-card">
+                <img id="profile-img" src="https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?auto=format&fit=crop&w=500&q=80" alt="Foto Anak">
+                <h3 data-bind="childName">Muhammad Arka Pratama</h3>
+                <p class="born">Lahir: <span data-bind="birthDate">20 Desember 2023</span></p>
+                <p class="parents">Putra/Putri tercinta dari <strong data-bind="parentNames">Bapak Budi Santoso & Ibu Siti Aminah</strong></p>
+                <div class="fun-facts" id="fun-facts-container">
+                    <span>🦖 Suka Dinosaurus</span>
+                    <span>🍦 Suka Es Krim</span>
+                    <span>⚽ Hobi Bermain</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- WAKTU & LOKASI ACARA + NAVIGASI MAPS -->
+        <section class="section event-section reveal">
+            <h2>Waktu & Tempat Acara 📍</h2>
+            <div class="event-card">
+                <div class="event-item">
+                    <h3>📅 Hari & Tanggal</h3>
+                    <p id="display-event-date">Minggu, 20 Desember 2026</p>
+                </div>
+                <div class="event-item">
+                    <h3>⏰ Pukul</h3>
+                    <p id="display-event-time">10.00 - 13.00 WIT</p>
+                </div>
+                <div class="event-item">
+                    <h3>🏠 Lokasi Acara</h3>
+                    <p><strong data-bind="venueName">Kediaman Keluarga Bapak Budi</strong><br><span data-bind="venueAddress">Jl. Raya Abepura No. 45, Jayapura Selatan, Papua</span></p>
+                </div>
+                <div class="event-item">
+                    <h3>👕 Dress Code</h3>
+                    <p data-bind="dressCode">Warna Ceria / Bebas Rapi</p>
+                </div>
+                <a id="maps-nav-btn" href="https://www.google.com/maps/search/?api=1&query=Jayapura+Selatan+Papua" target="_blank" rel="noopener" class="btn-secondary">
+                    🧭 Navigasi ke Lokasi (Google Maps)
+                </a>
+            </div>
+        </section>
+
+        <!-- GALERI KENANG-KENANGAN -->
+        <section class="section gallery-section reveal">
+            <h2>Galeri Kenang-Kenangan 📸</h2>
+            <p class="section-sub">Momen tumbuh kembang (klik foto untuk memperbesar)</p>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- KADO DIGITAL -->
+        <section class="section gift-section reveal">
+            <h2>Kado & Tanda Kasih 🎁</h2>
+            <p class="section-sub">Doa dan kehadiran Anda adalah kado terindah. Namun jika ingin mengirimkan tanda kasih, dapat melalui:</p>
+            <div class="gift-card">
+                <p class="bank-name" data-bind="bankName">Bank BCA</p>
+                <p class="account-number" id="rek-number" data-bind="accountNumber">1234567890</p>
+                <p class="account-holder">a.n. <span data-bind="accountHolder">Siti Aminah</span></p>
+                <button class="btn-copy" onclick="copyRekening()">Salin Nomor Rekening 📋</button>
+                <small id="copy-status" class="copy-status"></small>
+            </div>
+        </section>
+
+        <!-- BAGIKAN UNDANGAN & QR CODE -->
+        <section class="section share-section reveal">
+            <h2>Bagikan Undangan & QR Code 📲</h2>
+            <p class="section-sub">Kirim undangan ke teman atau pindai QR Code di bawah ini untuk membuka undangan</p>
+            <div class="share-card">
+                <div class="qr-wrapper">
+                    <img id="qr-code-img" src="" alt="QR Code Undangan">
+                    <small>Scan QR Code untuk membuka undangan</small>
+                </div>
+
+                <div class="share-guest-input">
+                    <label for="custom-guest-link">Buat Link Khusus Nama Tamu (Opsional):</label>
+                    <input type="text" id="custom-guest-link" placeholder="Ketik nama tamu, misal: Keluarga Pak Ahmad">
+                </div>
+
+                <div class="share-buttons">
+                    <button id="share-wa-btn" class="btn-wa">💬 Bagikan ke WhatsApp</button>
+                    <button id="copy-link-btn" class="btn-copy-link">🔗 Salin Link Undangan</button>
+                </div>
+                <small id="share-status" class="copy-status"></small>
+            </div>
+        </section>
+
+        <!-- RSVP & BUKU KENANGAN / UCAPAN -->
+        <section class="section rsvp-section reveal">
+            <h2>Konfirmasi Kehadiran & Buku Ucapan 💌</h2>
+            <p class="section-sub">Konfirmasi kehadiran & doa akan tercatat di buku kenangan dan dapat dikirim langsung ke WhatsApp pemilik acara</p>
+            <form id="wish-form" class="wish-form">
+                <input type="text" id="sender-name" placeholder="Nama Anda / Keluarga" required>
+                <select id="attendance" required>
+                    <option value="">-- Pilih Konfirmasi Kehadiran --</option>
+                    <option value="Hadir">Hore, Saya Akan Hadir! 🎉</option>
+                    <option value="Ragu">Masih Diusahakan 🤔</option>
+                    <option value="Tidak Hadir">Maaf, Belum Bisa Hadir 🙏</option>
+                </select>
+                <input type="number" id="guest-count" min="1" max="10" value="1" placeholder="Jumlah Tamu yang Hadir">
+                <textarea id="wish-message" rows="3" placeholder="Tulis doa dan ucapan kenang-kenangan..." required></textarea>
+                <div class="rsvp-actions">
+                    <button type="submit" class="btn-primary">💾 Simpan ke Buku Ucapan</button>
+                    <button type="button" id="send-rsvp-wa" class="btn-wa">📲 Kirim RSVP & Ucapan ke WA Pemilik</button>
+                </div>
+            </form>
+
+            <!-- RINGKASAN KEHADIRAN UNTUK PEMILIK ACARA -->
+            <div class="rsvp-summary" id="rsvp-summary">
+                <span>🎉 Hadir: <strong id="count-hadir">0</strong></span>
+                <span>🤔 Ragu: <strong id="count-ragu">0</strong></span>
+                <span>🙏 Tidak Hadir: <strong id="count-tidak">0</strong></span>
+            </div>
+
+            <div class="wishes-list" id="wishes-list">
+                <!-- Daftar ucapan muncul otomatis di sini -->
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Terima kasih atas doa dan kehadiran teman-teman semua ❤️</p>
+            <small>Keluarga Besar <span data-bind="parentNames">Bapak Budi Santoso & Ibu Siti Aminah</span></small>
+        </footer>
+    </main>
+
+    <!-- MODAL PANEL PENGATURAN UNDANGAN (NO-CODE EDITOR UNTUK PEMBELI) -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>⚙️ Pengaturan Undangan</h2>
+                <button id="close-settings" class="close-modal">&times;</button>
+            </div>
+            <p class="modal-desc">Ubah semua informasi, tema warna, foto, dan musik langsung dari form ini tanpa membuka kode.</p>
+
+            <div class="settings-tabs">
+                <button type="button" class="tab-btn active" data-tab="tab-profil">1. Profil & Tema</button>
+                <button type="button" class="tab-btn" data-tab="tab-acara">2. Acara & Maps</button>
+                <button type="button" class="tab-btn" data-tab="tab-media">3. Foto & Musik</button>
+                <button type="button" class="tab-btn" data-tab="tab-kado">4. Kado & WA</button>
+                <button type="button" class="tab-btn" data-tab="tab-tamu">5. Data RSVP</button>
+            </div>
+
+            <form id="settings-form" class="settings-form">
+                <!-- TAB 1: PROFIL & TEMA -->
+                <div class="tab-pane active" id="tab-profil">
+                    <label>Pilih Tema Warna Undangan</label>
+                    <select id="cfg-theme">
+                        <option value="coral">Ceria Coral & Tosca (Default)</option>
+                        <option value="pink">Putri Pink Pastel</option>
+                        <option value="blue">Langit Biru & Kuning</option>
+                        <option value="purple">Ungu Lavender Ajaib</option>
+                        <option value="mint">Hijau Dinosaurus Mint</option>
+                    </select>
+
+                    <label>Nama Lengkap Anak</label>
+                    <input type="text" id="cfg-childName" placeholder="Contoh: Muhammad Arka Pratama" required>
+
+                    <label>Nama Panggilan Anak</label>
+                    <input type="text" id="cfg-childShortName" placeholder="Contoh: Arka" required>
+
+                    <label>Ulang Tahun ke- (Umur)</label>
+                    <input type="number" id="cfg-age" min="1" max="17" required>
+
+                    <label>Tanggal Lahir Anak</label>
+                    <input type="text" id="cfg-birthDate" placeholder="Contoh: 20 Desember 2023" required>
+
+                    <label>Nama Orang Tua</label>
+                    <input type="text" id="cfg-parentNames" placeholder="Contoh: Bapak Budi Santoso & Ibu Siti Aminah" required>
+
+                    <label>Hobi / Hal Favorit Anak (pisahkan dengan koma)</label>
+                    <input type="text" id="cfg-funFacts" placeholder="🦖 Suka Dinosaurus, 🍦 Es Krim, ⚽ Main Bola">
+
+                    <label>Kalimat Pembuka Undangan</label>
+                    <textarea id="cfg-welcomeText" rows="2"></textarea>
+                </div>
+
+                <!-- TAB 2: ACARA & GOOGLE MAPS -->
+                <div class="tab-pane" id="tab-acara">
+                    <label>Tanggal & Jam Mulai Acara (Untuk Hitung Mundur Otomatis)</label>
+                    <input type="datetime-local" id="cfg-eventDateTime" required>
+
+                    <label>Teks Jam Selesai & Zona Waktu</label>
+                    <input type="text" id="cfg-eventEndTime" placeholder="Contoh: 13.00 WIT" required>
+
+                    <label>Nama Tempat / Gedung</label>
+                    <input type="text" id="cfg-venueName" placeholder="Contoh: Kediaman Keluarga Bapak Budi" required>
+
+                    <label>Alamat Lengkap Acara</label>
+                    <textarea id="cfg-venueAddress" rows="2" placeholder="Contoh: Jl. Raya Abepura No. 45, Jayapura Selatan, Papua" required></textarea>
+
+                    <label>Link Google Maps (Opsional — jika dikosongkan otomatis mencari Alamat di atas)</label>
+                    <input type="url" id="cfg-mapsLink" placeholder="https://maps.app.goo.gl/...">
+
+                    <label>Dress Code</label>
+                    <input type="text" id="cfg-dressCode" placeholder="Contoh: Warna Ceria (Kuning / Biru)">
+                </div>
+
+                <!-- TAB 3: FOTO ANAK, GALERI & MUSIK -->
+                <div class="tab-pane" id="tab-media">
+                    <label>Ganti Foto Utama Anak (Pilih File dari HP/Laptop)</label>
+                    <input type="file" id="cfg-childPhotoFile" accept="image/*">
+                    <small class="hint">Atau tempel URL foto anak:</small>
+                    <input type="url" id="cfg-childPhotoUrl" placeholder="https://...">
+
+                    <hr class="divider">
+                    <label>Kelola Foto Galeri Kenang-Kenangan</label>
+                    <div id="cfg-gallery-list" class="cfg-gallery-list"></div>
+                    <div class="add-gallery-box">
+                        <input type="file" id="new-gallery-file" accept="image/*">
+                        <input type="text" id="new-gallery-caption" placeholder="Keterangan foto baru (misal: Usia 1 Tahun)">
+                        <button type="button" id="add-gallery-btn" class="btn-secondary">+ Tambah ke Galeri</button>
+                    </div>
+
+                    <hr class="divider">
+                    <label>Ganti Musik Latar (Unggah File MP3 atau Tempel Link Audio)</label>
+                    <input type="file" id="cfg-musicFile" accept="audio/*">
+                    <input type="url" id="cfg-musicUrl" placeholder="https://.../lagu-ulang-tahun.mp3">
+                </div>
+
+                <!-- TAB 4: REKENING KADO & WHATSAPP PEMILIK -->
+                <div class="tab-pane" id="tab-kado">
+                    <label>Nomor WhatsApp Pemilik Acara (Untuk menerima RSVP & Ucapan)</label>
+                    <input type="tel" id="cfg-ownerWa" placeholder="Contoh: 6281234567890 (diawali 62)">
+                    <small class="hint">Gunakan format kode negara 62 tanpa tanda + atau spasi.</small>
+
+                    <label>Nama Bank / E-Wallet</label>
+                    <input type="text" id="cfg-bankName" placeholder="Contoh: Bank BCA / DANA / BRI">
+
+                    <label>Nomor Rekening / E-Wallet</label>
+                    <input type="text" id="cfg-accountNumber" placeholder="Contoh: 1234567890">
+
+                    <label>Nama Pemilik Rekening</label>
+                    <input type="text" id="cfg-accountHolder" placeholder="Contoh: Siti Aminah">
+                </div>
+
+                <!-- TAB 5: DATA RSVP & UCAPAN MASUK -->
+                <div class="tab-pane" id="tab-tamu">
+                    <p class="hint">Daftar tamu yang sudah mengisi konfirmasi kehadiran dan ucapan pada perangkat ini:</p>
+                    <div id="owner-rsvp-table" class="owner-rsvp-table"></div>
+                    <button type="button" id="clear-wishes-btn" class="btn-danger">Hapus Semua Ucapan</button>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="reset-default-btn" class="btn-outline">Reset Default</button>
+                    <button type="submit" class="btn-primary">Simpan Perubahan ✅</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL LIGHTBOX FOTO -->
+    <div id="lightbox" class="lightbox hidden">
+        <span id="close-lightbox" class="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Preview">
+        <p id="lightbox-caption"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
